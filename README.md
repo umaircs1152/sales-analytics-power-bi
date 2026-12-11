@@ -1,57 +1,158 @@
-# Sales Analytics Power BI Dashboard
+# ESG Analytics — Power BI Sales Dashboard
 
-A 4-page Power BI sales analytics dashboard: Sales Overview, Sales Performance, Customer Insights, and Product Insights — built on a custom 2023–2024 sales dataset (198,250 order lines) with a monthly target file.
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-Measures-0078D4?style=for-the-badge)
+![Pages](https://img.shields.io/badge/Pages-4-blue?style=for-the-badge)
 
-## Headline results (Year = 2024)
+A four-page Power BI sales analytics dashboard for **ESG Analytics** — overall performance at a glance, target vs actual, customer behaviour, and product profitability, all in one report.
 
-- **Total Sales $12,600,000** (2023: $10,975,000) — **YoY +14.8%**
-- **Total Orders 104,450** — YoY +11.3%; **Unique Customers 68,901** — YoY +10.2%
-- **Avg. Order Value $120.63** — YoY +3.1%
-- **Total Profit $4,064,958, Gross Margin 32.3%** — profit YoY +15.4%, margin +0.2 pp
-- **Sales Target $11,000,000 — achieved 114.5%**, beating target every month of 2024
-- **Customers:** Orders per Customer 1.52, Customer Lifetime Value $183, Repeat Customer Rate 40.1%
-- **Products:** 3,842 products; Top product Laptop $1,869,862; Top customer Acme Corp $254,497
-- **Categories:** Technology 41.4%, Furniture 33.5%, Office Supplies 19.0%, Other 6.0%
-- **Channels:** Online 56.6%, Retail 27.3%, Wholesale 16.1%
-- **Regions:** North 34.5%, West 25.7%, East 23.8%, South 16.1%
+> Note: "ESG Analytics" is the branding used inside this dashboard. The report itself is a sales analytics dashboard — it does not contain Environmental, Social or Governance (ESG) sustainability metrics.
 
-All figures above were verified from the dataset files. YoY is correctly blank for 2023 — the dataset only covers 2023–2024, so there is no 2022 to compare with. The monthly repeat rate is only about 5.8% in Dec 2024 versus 40.1% annual, which is correct: few customers order twice in one month.
+## 📊 Dashboard Preview
 
-## Pages
+The screenshots below show the live dashboard. Open `ESG_Analytics.pbix` in Power BI Desktop to see the live values and interact with the filters.
 
-### 1. Sales Overview — Overall business performance at a glance
+### Page 1 — Sales Overview
 
 ![Sales Overview](sales-overview.png)
 
-### 2. Sales Performance — Deep dive into sales trends and growth
+### Page 2 — Sales Performance
 
 ![Sales Performance](sales-performance.png)
 
-### 3. Customer Insights — Understand your customers and their buying behavior
+### Page 3 — Customer Insights
 
 ![Customer Insights](customer-insights.png)
 
-### 4. Product Insights — Analyze product performance, categories, and profitability
+### Page 4 — Product Insights
 
 ![Product Insights](product-insights.jpg)
 
-> **Screenshots:** the four screenshots currently in this repo were taken with the slicers in the wrong state — they show about 18 months of data ($17M sales, 140K orders, 76K customers, $21M target) instead of Year = 2024. Re-export them with **Year = 2024 only** (Month = All) before treating them as the portfolio images. The $21M target is the combined 2023 + 2024 target ($20,570,000), which is what the target measure shows when the Year slicer does not filter it.
+## 📌 Overview
 
-## What's in this repo
+- **Pages:** 4 (1920 × 1080, Fit to Page)
+  1. Sales Overview
+  2. Sales Performance
+  3. Customer Insights
+  4. Product Insights
+- **Navigation:** page navigator on every page
+- **Filters:** Month, Year, and Region slicers (plus page-specific slicers)
 
-- `ESG_Analytics.pbix` — the Power BI report file as supplied (contains the 4 Sales pages; the filename is from the original file and does not match its contents)
-- `sales-overview.png`
-- `sales-performance.png`
-- `customer-insights.png`
-- `product-insights.jpg`
-- `README.md` — this documentation
+This dashboard is built for a sales manager / analyst who wants a quick answer to: *How are we selling, are we hitting target, who are our customers, and which products make money?*
 
-## How to use
+## 📈 Page 1 — Sales Overview
 
-1. Download `ESG_Analytics.pbix`
-2. Open it in Power BI Desktop
-3. Use the Month, Year (2023 / 2024), Region, Segment, and Category slicers to explore — set Year to 2024 for the headline figures above
+Overall business performance at a glance.
 
-## Tools
+**KPIs:**
+- Total Sales
+- Total Orders
+- Unique Customers
+- Avg. Order Value
+- MoM Sales %, MoM Orders %, MoM Customers %, MoM AOV %
+- Channel share: Online %, Retail %, Wholesale %
 
-Power BI, DAX
+**Visuals:**
+- Sales Trend — area chart
+- Sales by Region — donut chart
+- Sales by Category — bar chart
+- Sales by Channel — Online / Retail / Wholesale
+
+**Filters:** Month, Year, Region
+
+## 📈 Page 2 — Sales Performance
+
+Target vs actual, and growth.
+
+**KPIs:**
+- Total Sales
+- Sales Target
+- Target Achievement %
+- YoY Growth %
+- MoM Sales %
+
+**Visuals:**
+- Monthly sales vs target — clustered column chart
+- Target achievement — gauge
+- Performance by dimension — bar chart and pivot table
+
+## 📈 Page 3 — Customer Insights
+
+Who the customers are, and how valuable they are.
+
+**KPIs:**
+- Unique Customers
+- Orders per Customer
+- Customer Lifetime Value (CLV)
+- Repeat Customer Rate
+- MoM Customers %, MoM Orders per Customer %, MoM CLV %, MoM Repeat Rate (pp)
+
+**Visuals:**
+- Customer distribution / behaviour — column, donut, and bar charts
+
+## 📈 Page 4 — Product Insights
+
+Which products sell, and which make profit.
+
+**KPIs:**
+- Total Sales
+- Total Products
+- Total Profit
+- Gross Margin %
+- MoM Sales %, MoM Profit %, MoM Margin (pp)
+
+**Visuals:**
+- Sales & profit trend — line + clustered column combo chart
+- Product breakdown — bar chart, donut chart, and pivot table
+
+## 🗂️ Data Model
+
+- **Tables:** `Sales_Orders`, `Sales_Targets`, `Calendar`
+- **Measures tables:** `Measure`, `MoM measure` — DAX measures including:
+  - `Total Sales`, `Total Orders`, `Avg. Order Value`, `Unique Customers`
+  - `Sales Target`, `Target Achievement %`, `YoY Growth %`
+  - `Orders per Customer`, `Customer Lifetime Value`, `Repeat Customer Rate`
+  - `Total Products`, `Total Profit`, `Gross Margin %`
+  - Month-over-month measures for Sales, Orders, Customers, AOV, CLV, Repeat Rate, Profit and Margin
+- **Channels:** Online, Retail, Wholesale
+
+> Exact table and column names are inside the .pbix data model. Open it in Power BI Desktop > Model view to see the full model.
+
+## 🛠️ Tools Used
+
+- Power BI Desktop
+- DAX (measures, including MoM and YoY)
+- Power Query (data preparation, as built into the .pbix)
+
+## 📁 Files
+
+```
+ESG-Analytics-Power-BI-Dashboard/
+├── ESG_Analytics.pbix               # Power BI report — open in Power BI Desktop
+├── README.md                        # This documentation
+└── screenshots/
+    ├── sales-overview.png         # Page 1 — Sales Overview
+    ├── sales-performance.png      # Page 2 — Sales Performance
+    ├── customer-insights.png       # Page 3 — Customer Insights
+    └── product-insights.jpeg        # Page 4 — Product Insights
+```
+
+## 🚀 How to Use
+
+1. Download / clone this repository.
+2. Open `ESG_Analytics.pbix` in **Power BI Desktop**.
+3. Start on Sales Overview, then use the page navigator to move to Sales Performance, Customer Insights, and Product Insights.
+4. Use the Month, Year, and Region slicers to filter the report.
+5. Hover over any chart for exact values.
+6. To refresh with new data, refresh the `Sales_Orders` and `Sales_Targets` sources in Power Query and refresh the report.
+
+## 💡 Possible Next Steps
+
+- Add a one-page executive summary with the headline KPIs from all four pages
+
+## 👤 Author
+
+**Umair Younus** — Computer Science Graduate | Data Analyst
+
+- GitHub: [@Umair1152](https://github.com/Umair1152)
+- Skills: Python, SQL, Excel, Pandas, NumPy, Matplotlib, Power BI
